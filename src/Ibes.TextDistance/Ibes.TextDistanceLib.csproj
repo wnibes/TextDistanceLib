@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Title>Ibes.TextDistance</Title>
+    <Description>Levenshtein distance and similarity for .NET with high test coverage.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+      <Company>ibes AG</Company>
+    <Authors>Marian Wendt</Authors>
+    <RepositoryUrl>https://example.com/ibes-textdistance</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>Levenshtein;EditDistance;Text;Similarity</PackageTags>
+    <Platforms>AnyCPU;ARM64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

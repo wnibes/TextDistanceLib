@@ -1,0 +1,13 @@
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\bin\Debug\net8.0\Ibes.TextDistanceLib.deps.json
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\bin\Debug\net8.0\Ibes.TextDistanceLib.dll
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\bin\Debug\net8.0\Ibes.TextDistanceLib.pdb
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\bin\Debug\net8.0\Ibes.TextDistanceLib.xml
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.AssemblyInfoInputs.cache
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.AssemblyInfo.cs
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.csproj.CoreCompileInputs.cache
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.dll
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\refint\Ibes.TextDistanceLib.dll
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.xml
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\Ibes.TextDistanceLib.pdb
+C:\Users\mwendt\source\repos\LevenshteinLibrary\src\Ibes.TextDistance\obj\Debug\net8.0\ref\Ibes.TextDistanceLib.dll

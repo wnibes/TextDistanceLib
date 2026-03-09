@@ -1,0 +1,201 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Ibes.TextDistanceLib</name>
+    </assembly>
+    <members>
+        <member name="T:Ibes.TextDistance.DamerauLevenshtein">
+            <summary>
+            Provides an implementation of the Damerau–Levenshtein distance
+            using the Optimal String Alignment (OSA) variant.
+            <para>
+            OSA allows the following edit operations, each with a cost of 1:
+            insertion, deletion, substitution, and transposition of two
+            adjacent characters.
+            </para>
+            <para>
+            Unlike unrestricted Damerau–Levenshtein, OSA does not allow
+            non-adjacent transpositions nor multiple overlapping transpositions.
+            </para>
+            <para>
+            The algorithm runs in O(min(m, n)) space by keeping only
+            three DP rows (j - 2, j - 1, j).
+            </para>
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.DamerauLevenshtein.Distance(System.String,System.String,System.Boolean)">
+            <summary>
+            Computes the Damerau–Levenshtein (OSA) distance between two strings.
+            Adjacent transpositions are treated as a single edit operation.
+            </summary>
+            <param name="a">The first input string.</param>
+            <param name="b">The second input string.</param>
+            <param name="ignoreCase">
+            Indicates whether character comparison should ignore case.
+            </param>
+            <returns>The edit distance between <paramref name="a"/> and <paramref name="b"/>.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="a"/> or <paramref name="b"/> is <c>null</c>.
+            </exception>
+        </member>
+        <member name="M:Ibes.TextDistance.DamerauLevenshtein.Distance(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Boolean)">
+            <summary>
+            Computes the Damerau–Levenshtein (OSA) distance between two character spans.
+            </summary>
+            <param name="a">The first string as a character span.</param>
+            <param name="b">The second string as a character span.</param>
+            <param name="ignoreCase">Indicates whether comparisons are case-insensitive.</param>
+            <returns>The edit distance between the two character spans.</returns>
+            <remarks>
+            Since <see cref="T:System.ReadOnlySpan`1"/> cannot be null, this method assumes
+            that null-handling has already been performed by the string overload.
+            </remarks>
+        </member>
+        <member name="T:Ibes.TextDistance.DistanceAlgorithm">
+            <summary>
+            Gibt die verfügbaren Distanzalgorithmen an, die von der Pipeline unterstützt werden.
+            </summary>
+        </member>
+        <member name="F:Ibes.TextDistance.DistanceAlgorithm.Levenshtein">
+            <summary>
+            Klassischer Levenshtein-Abstand (Einfügen, Löschen, Ersetzen).
+            </summary>
+        </member>
+        <member name="F:Ibes.TextDistance.DistanceAlgorithm.DamerauOSA">
+            <summary>
+            Damerau–Levenshtein mit Einschränkung auf benachbarte Transpositionen (Optimal String Alignment).
+            </summary>
+        </member>
+        <member name="T:Ibes.TextDistance.DistancePipeline">
+            <summary>
+            Pipeline für viele Distanzberechnungen mit Buffer-Reuse.
+            Thread-affin (nicht threadsafe). Für Parallelisierung mehrere Instanzen verwenden.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.DistancePipeline.Dispose">
+            <summary>
+            Free's the internal used buffers.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.DistancePipeline.ComputeBatch(System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.String,System.String}},System.Span{System.Int32},Ibes.TextDistance.DistanceAlgorithm,System.Boolean,System.Threading.CancellationToken)">
+            <summary>Batch-API: schreibt Resultate in bereitgestellten Output-Span.</summary>
+        </member>
+        <member name="M:Ibes.TextDistance.DistancePipeline.DistanceLevenshtein(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Boolean)">
+            <summary>Levenshtein mit 2 Zeilen, Buffer-Reuse.</summary>
+        </member>
+        <member name="M:Ibes.TextDistance.DistancePipeline.DistanceDamerauOSA(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Boolean)">
+            <summary>Damerau–Levenshtein (OSA) mit 3 Zeilen, Buffer-Reuse.</summary>
+        </member>
+        <member name="T:Ibes.TextDistance.Hlp">
+            <summary>
+            Provides basic processing helpers used by distance algorithms,
+            such as span swapping and character comparison.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Hlp.Swap(System.ReadOnlySpan{System.Char}@,System.ReadOnlySpan{System.Char}@)">
+            <summary>
+            Swaps two read-only character spans by reference.
+            </summary>
+            <param name="a">Reference to the first span which will receive the second span's value.</param>
+            <param name="b">Reference to the second span which will receive the first span's value.</param>
+        </member>
+        <member name="M:Ibes.TextDistance.Hlp.SwapToShorterFirst(System.ReadOnlySpan{System.Char}@,System.ReadOnlySpan{System.Char}@)">
+            <summary>
+            Ensures the shorter span is placed first by swapping when necessary.
+            </summary>
+            <param name="a">Reference to the first span; will hold the shorter span after the call.</param>
+            <param name="b">Reference to the second span; will hold the longer span after the call.</param>
+        </member>
+        <member name="M:Ibes.TextDistance.Hlp.AreEqual(System.Char,System.Char,System.Boolean)">
+            <summary>
+            Compares two characters for equality, optionally using case-insensitive comparison.
+            </summary>
+            <param name="x">The first character.</param>
+            <param name="y">The second character.</param>
+            <param name="ignoreCase">Whether comparison ignores case.</param>
+            <returns><c>true</c> if the characters match; otherwise <c>false</c>.</returns> 
+        </member>
+        <member name="T:Ibes.TextDistance.Levenshtein">
+            <summary>
+            Provides methods to compute the classic Levenshtein edit distance between two strings.
+            Uses a memory-optimized dynamic programming approach with two rows (O(min(m,n)) memory).
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Levenshtein.Distance(System.String,System.String,System.Boolean)">
+            <summary>
+            Computes the Levenshtein distance between two strings using ordinal comparison.
+            </summary>
+            <param name="a">First string.</param>
+            <param name="b">Second string.</param>
+            <param name="ignoreCase">If true, uses ordinal ignore-case comparison.</param>
+            <returns>Edit distance (0..max(len(a), len(b))).</returns>
+        </member>
+        <member name="M:Ibes.TextDistance.Levenshtein.Distance(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Boolean)">
+            <summary>
+            Computes the Levenshtein distance between two spans of characters using ordinal comparison.
+            </summary>
+            <param name="a">First span.</param>
+            <param name="b">Second span.</param>
+            <param name="ignoreCase">If true, uses ordinal ignore-case comparison.</param>
+            <returns>Edit distance.</returns>
+        </member>
+        <member name="T:Ibes.TextDistance.Similarity">
+            <summary>
+            Helpers to compute normalized distance and similarity ratios based on Levenshtein distance.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.LevenshteinNormalized(System.String,System.String,System.Boolean)">
+            <summary>
+            Returns the normalized distance in [0,1], defined as distance / max(len(a), len(b)).
+            Returns 0.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.LevenshteinRatio(System.String,System.String,System.Boolean)">
+            <summary>
+            Returns a similarity ratio in [0,1], defined as 1 - normalized distance.
+            Returns 1.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.DamerauLevenshteinNormalized(System.String,System.String,System.Boolean)">
+            <summary>
+            Returns the normalized distance in [0,1], defined as distance / max(len(a), len(b)).
+            Returns 0.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.DamerauLevenshteinRatio(System.String,System.String,System.Boolean)">
+            <summary>
+            Returns a similarity ratio in [0,1], defined as 1 - normalized distance.
+            Returns 1.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.UkkonenNormalized(System.String,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Returns the normalized distance in [0,1], defined as distance / max(len(a), len(b)).
+            Returns 0.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Similarity.UkkonenRatio(System.String,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Returns a similarity ratio in [0,1], defined as 1 - normalized distance.
+            Returns 1.0 for two empty strings.
+            </summary>
+        </member>
+        <member name="T:Ibes.TextDistance.Ukkonen">
+            <summary>
+            Ukkonen-Banding für Levenshtein-Distanz mit frühem Abbruch.
+            Rechnet nur Zellen innerhalb eines ±k-Bandes. Bricht ab, wenn Distanz > k.
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Ukkonen.TryDistance(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Int32,System.Int32@,System.Boolean)">
+            <summary>
+            Versucht die Distanz mit Maxdistanz k zu berechnen.
+            Gibt true zurück, wenn Distanz ≤ k; sonst false (früher Abbruch).
+            </summary>
+        </member>
+        <member name="M:Ibes.TextDistance.Ukkonen.Distance(System.ReadOnlySpan{System.Char},System.ReadOnlySpan{System.Char},System.Int32,System.Boolean)">
+            <summary>
+            Bequemer Wrapper: gibt Distanz zurück; wenn >k, dann int.MaxValue (signalisiert "abgebrochen").
+            </summary>
+        </member>
+    </members>
+</doc>
